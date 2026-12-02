@@ -46,3 +46,17 @@ core/
 ## Related projects
 
 - [`../landing-page/`](../landing-page/) — Next.js marketing site (Hero Quick Test UI consumes the scanner API)
+
+## Web UI (frontend, mock data)
+
+Vite + React app: [`web/`](./web/) — `cd web && pnpm dev` → http://127.0.0.1:4321
+
+Product SPA plan: [`docs/web-ui/`](./docs/web-ui/)
+
+| Doc | Contents |
+|-----|----------|
+| [docs/web-ui/README.md](./docs/web-ui/README.md) | Index & phases |
+| [docs/web-ui/stack.md](./docs/web-ui/stack.md) | Tailwind, shadcn, theme, libraries |
+| [docs/web-ui/information-architecture.md](./docs/web-ui/information-architecture.md) | Pages & routes |
+| [docs/web-ui/components-and-models.md](./docs/web-ui/components-and-models.md) | Components, modals, domain models |
+| [docs/web-ui/agent-skills.md](./docs/web-ui/agent-skills.md) | Agent skills to install before coding |
