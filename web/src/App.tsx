@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router"
 
 import { AppShell } from "@/components/layout/app-shell"
 import { MarketingAuthShell } from "@/components/layout/marketing-auth-shell"
@@ -22,6 +22,15 @@ import { FindingDetailPage } from "@/features/findings/finding-detail-page"
 import { FindingsPage } from "@/features/findings/findings-page"
 import { IntegrationDetailPage } from "@/features/integrations/integration-detail-page"
 import { IntegrationsPage } from "@/features/integrations/integrations-page"
+import { AttackSurfacePage } from "@/features/offensive/attack-surface-page"
+import { CloudThreatsPage } from "@/features/offensive/cloud-threats-page"
+import { DastDetailPage } from "@/features/offensive/dast-detail-page"
+import { DastFindingDetailPage } from "@/features/offensive/dast-finding-detail-page"
+import { DastPage } from "@/features/offensive/dast-page"
+import { PentestDetailPage } from "@/features/offensive/pentest-detail-page"
+import { PentestPage } from "@/features/offensive/pentest-page"
+import { AiPlanDetailPage } from "@/features/planning/ai-plan-detail-page"
+import { AiPlanningPage } from "@/features/planning/ai-planning-page"
 import { NotFoundPage } from "@/features/not-found-page"
 import { PoliciesPage } from "@/features/policies/policies-page"
 import { PullRequestDetailPage } from "@/features/pull-requests/pull-request-detail-page"
@@ -81,6 +90,19 @@ export function App() {
               />
               <Route path="/scans" element={<ScansPage />} />
               <Route path="/scans/:scanId" element={<ScanDetailPage />} />
+              <Route path="/attack-surface" element={<AttackSurfacePage />} />
+              <Route path="/offensive" element={<Navigate to="/attack-surface" replace />} />
+              <Route path="/pentest" element={<PentestPage />} />
+              <Route path="/pentest/:engagementId" element={<PentestDetailPage />} />
+              <Route path="/dast" element={<DastPage />} />
+              <Route path="/dast/:domainId" element={<DastDetailPage />} />
+              <Route
+                path="/dast/:domainId/findings/:findingId"
+                element={<DastFindingDetailPage />}
+              />
+              <Route path="/cloud-threats" element={<CloudThreatsPage />} />
+              <Route path="/planning" element={<AiPlanningPage />} />
+              <Route path="/planning/:planId" element={<AiPlanDetailPage />} />
               <Route path="/compliance" element={<CompliancePage />} />
               <Route path="/compliance/sbom/:repoId" element={<SbomDetailPage />} />
               <Route path="/reports" element={<ReportsPage />} />

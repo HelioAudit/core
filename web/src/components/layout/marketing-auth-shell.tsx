@@ -35,7 +35,7 @@ export function MarketingAuthShell() {
             className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="HelioAudit"
           >
-            <HelioAuditLogo height={26} />
+            <HelioAuditLogo height={28} />
           </Link>
           <h1 className="mt-10 max-w-sm text-3xl font-semibold tracking-tight text-foreground">
             Ship secure software without slowing the team down.

@@ -1,4 +1,4 @@
-import type { PullRequest, ReviewComment } from "@/mocks/types"
+import type { PullRequest } from "@/mocks/types"
 
 export const pullRequests: PullRequest[] = [
   {
@@ -10,10 +10,10 @@ export const pullRequests: PullRequest[] = [
     branch: "feature/tenant-filters",
     state: "open",
     reviewState: "in_progress",
-    findingCount: 2,
+    findingCount: 15,
     updatedAt: "2026-12-01T04:20:00.000Z",
     summary:
-      "AI review flagged a critical SQL injection risk in auth middleware and one medium maintainability note in tests.",
+      "AI review left 15 inline comments: 2 critical (SQL injection, tenant header trust), 4 high, 6 medium, 3 low. Merge blocked until parameterized queries, session-scoped tenant, and middleware tests land.",
   },
   {
     id: "pr_482",
@@ -24,10 +24,10 @@ export const pullRequests: PullRequest[] = [
     branch: "feature/checkout-v2",
     state: "open",
     reviewState: "completed",
-    findingCount: 3,
+    findingCount: 15,
     updatedAt: "2026-12-01T04:26:00.000Z",
     summary:
-      "Security review complete. Dependency bump recommended for lodash; CSP header missing on API errors.",
+      "15 inline comments on checkout v2: webhook verification, CSP, CSRF, payment amount trust, and dependency advisories.",
   },
   {
     id: "pr_210",
@@ -38,9 +38,10 @@ export const pullRequests: PullRequest[] = [
     branch: "fix/sample-env",
     state: "open",
     reviewState: "pending",
-    findingCount: 1,
+    findingCount: 15,
     updatedAt: "2026-11-30T20:10:00.000Z",
-    summary: "Secrets scanner surfaced an example AWS key in .env.example.",
+    summary:
+      "15 comments on credential rotation: sample secrets in templates, IAM scope, CI log leakage, and Terraform baselines.",
   },
   {
     id: "pr_77",
@@ -51,9 +52,10 @@ export const pullRequests: PullRequest[] = [
     branch: "fix/metrics-auth",
     state: "merged",
     reviewState: "completed",
-    findingCount: 0,
+    findingCount: 15,
     updatedAt: "2026-11-29T14:33:00.000Z",
-    summary: "Review passed after attaching shared auth middleware.",
+    summary:
+      "15 comments (all addressed): metrics auth, JWKS rotation, pprof exposure, and Prometheus cardinality — merged after fixes.",
   },
   {
     id: "pr_901",
@@ -64,33 +66,9 @@ export const pullRequests: PullRequest[] = [
     branch: "feature/edge-hardening",
     state: "open",
     reviewState: "in_progress",
-    findingCount: 1,
+    findingCount: 15,
     updatedAt: "2026-12-01T02:15:00.000Z",
-    summary: "One medium finding on default rate-limit config.",
-  },
-]
-
-export const reviewComments: ReviewComment[] = [
-  {
-    id: "cmt_1",
-    pullRequestId: "pr_918",
-    file: "src/db/query.ts",
-    line: 88,
-    body: "Tenant filter is concatenated into SQL. Use parameterized queries before merge.",
-    createdAt: "2026-12-01T04:22:00.000Z",
-  },
-  {
-    id: "cmt_2",
-    pullRequestId: "pr_918",
-    body: "Consider adding regression tests for UUID tenant IDs in middleware.",
-    createdAt: "2026-12-01T04:24:00.000Z",
-  },
-  {
-    id: "cmt_3",
-    pullRequestId: "pr_482",
-    file: "server/headers.ts",
-    line: 22,
-    body: "Error HTML responses should include a default CSP header.",
-    createdAt: "2026-12-01T04:28:00.000Z",
+    summary:
+      "15 comments on edge hardening: TLS 1.2+, rate-limit bypass headers, OCSP stapling, WAF ruleset age, and distroless images.",
   },
 ]

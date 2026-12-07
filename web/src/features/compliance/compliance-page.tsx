@@ -33,6 +33,59 @@ export function CompliancePage() {
         <StatCard label="Repositories" value={repos.length} hint="With inventories" />
       </section>
 
+      <Card className="p-5">
+        <p className="text-sm font-medium text-foreground">Organization inventory</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {allComponents.length} components across {repos.length} repositories — SPDX licenses and
+          SCA vulnerability counts.
+        </p>
+      </Card>
+
+      <Card className="p-0">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Package</TableHead>
+              <TableHead>Version</TableHead>
+              <TableHead>Ecosystem</TableHead>
+              <TableHead>License</TableHead>
+              <TableHead>Vulns</TableHead>
+              <TableHead>Repository</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {allComponents.map((component) => {
+              const repo = repos.find((r) => r.id === component.repositoryId)
+              return (
+                <TableRow key={component.id}>
+                  <TableCell className="font-mono text-sm">{component.name}</TableCell>
+                  <TableCell className="font-mono text-sm tabular-nums">
+                    {component.version}
+                  </TableCell>
+                  <TableCell>{component.ecosystem}</TableCell>
+                  <TableCell className="font-mono text-sm">{component.license}</TableCell>
+                  <TableCell className="font-mono tabular-nums">
+                    {component.vulnerabilityCount}
+                  </TableCell>
+                  <TableCell>
+                    {repo ? (
+                      <Link
+                        to={`/compliance/sbom/${repo.id}`}
+                        className="font-mono text-sm text-primary hover:underline"
+                      >
+                        {repo.fullName}
+                      </Link>
+                    ) : (
+                      "—"
+                    )}
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </Card>
+
       <Card className="p-0">
         <Table>
           <TableHeader>

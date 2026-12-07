@@ -1,6 +1,6 @@
 # HelioAudit Web UI — Planning Index
 
-**Status:** In progress — see [`../../web/`](../../web/) (core + compliance, reports, integrations, team, policies, settings; mock data)  
+**Status:** In progress — see [`../../web/`](../../web/) (product SPA live; mock + Quick Test scan). Gap list: [missing-features.md](./missing-features.md)  
 **Scope:** React + Vite **UI-only** app with mock/fixture data. No backend API integration in phase 1.  
 **Intended location (later):** `core/web/`
 

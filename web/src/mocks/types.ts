@@ -110,6 +110,11 @@ export interface ReviewComment {
   line?: number
   body: string
   createdAt: string
+  /** Offending or surrounding code from the diff */
+  codeSnippet?: string
+  /** Copy-paste prompt for AI-assisted remediation */
+  fixPrompt?: string
+  severity?: Severity
 }
 
 export type ScanStatus =

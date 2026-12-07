@@ -4,11 +4,19 @@ import { billingPlans } from "@/mocks/billing"
 import { findings as baseFindings } from "@/mocks/findings"
 import { integrations as baseIntegrations } from "@/mocks/integrations"
 import { policies } from "@/mocks/policies"
-import { pullRequests, reviewComments } from "@/mocks/pull-requests"
+import { pullRequests } from "@/mocks/pull-requests"
+import { reviewComments } from "@/mocks/review-comments/index"
 import { reports as baseReports } from "@/mocks/reports"
 import { repositories as baseRepositories } from "@/mocks/repositories"
 import { getPatches } from "@/mocks/runtime-patches"
 import { scans as baseScans } from "@/mocks/scans"
+import { aiPlans as baseAiPlans } from "@/mocks/ai-plans"
+import { enrichPlan } from "@/lib/planning/build-plan"
+import {
+  dastDomains,
+  dastFindings,
+  pentestEngagements as basePentestEngagements,
+} from "@/mocks/pentest"
 import { sbomComponents } from "@/mocks/sbom"
 import { session as defaultSession } from "@/mocks/session"
 import { members as baseMembers } from "@/mocks/team"
@@ -202,7 +210,9 @@ export function getBranchesForRepository(repositoryId: string): RepoBranchOption
 }
 
 export function getReviewCommentsForPullRequest(pullRequestId: string) {
-  return reviewComments.filter((comment) => comment.pullRequestId === pullRequestId)
+  return reviewComments
+    .filter((comment) => comment.pullRequestId === pullRequestId)
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
 }
 
 export function getScans() {
@@ -283,4 +293,64 @@ export function createGeneratedReport(
     repositoriesIncluded: applyRepositories().length,
     sbomComponents: getSbomComponents(),
   })
+}
+
+export {
+  aiPlanRoadmapSteps,
+  aiPlanningTaskTags,
+} from "./ai-plans"
+export type { AiPlan, AiPlanStatus } from "./ai-plans"
+export { buildPlanFromInitiative, enrichPlan } from "@/lib/planning/build-plan"
+export {
+  attackChainPreview,
+  cloudThreatSignals,
+  dastDomains,
+  dastFindings,
+  pentestCredits,
+} from "./pentest"
+export type {
+  CloudThreatSignal,
+  DastDomain,
+  DastFinding,
+  PentestEngagement,
+} from "./pentest"
+export { getDefaultPentestReport, getPentestReport } from "./pentest-reports"
+export type {
+  PentestAgentLog,
+  PentestChainNode,
+  PentestEngagementReport,
+  PentestFinding,
+} from "./pentest-reports"
+
+export function getAiPlans() {
+  const extra = getPatches().extraAiPlans
+  return [...extra, ...baseAiPlans].sort((a, b) =>
+    b.updatedAt.localeCompare(a.updatedAt)
+  )
+}
+
+export function getAiPlanById(id: string) {
+  const plan = getAiPlans().find((p) => p.id === id)
+  if (!plan) return undefined
+  return enrichPlan(plan)
+}
+
+export function getPentestEngagements() {
+  return [...getPatches().extraPentestEngagements, ...basePentestEngagements]
+}
+
+export function getPentestEngagementById(id: string) {
+  return getPentestEngagements().find((eng) => eng.id === id)
+}
+
+export function getDastDomainById(id: string) {
+  return dastDomains.find((d) => d.id === id)
+}
+
+export function getDastFindingsForDomain(domainId: string) {
+  return dastFindings.filter((f) => f.domainId === domainId)
+}
+
+export function getDastFindingById(findingId: string) {
+  return dastFindings.find((f) => f.id === findingId)
 }

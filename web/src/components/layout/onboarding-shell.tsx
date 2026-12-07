@@ -12,7 +12,7 @@ export function OnboardingShell() {
           aria-label="HelioAudit"
           className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <HelioAuditLogo height={22} />
+          <HelioAuditLogo height={24} />
         </Link>
       </header>
       <main className="relative flex flex-1 flex-col items-center px-4 py-10">

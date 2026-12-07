@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react"
 import {
   Cable,
+  Crosshair,
   FolderGit2,
   GitPullRequest,
   LayoutDashboard,
@@ -8,6 +9,7 @@ import {
   Settings,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   Users,
   FileBarChart,
   Radar,
@@ -35,6 +37,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { label: "Repositories", icon: FolderGit2, href: "/repositories" },
       { label: "Pull requests", icon: GitPullRequest, href: "/pull-requests" },
+      { label: "AI planning", icon: Sparkles, href: "/planning" },
     ],
   },
   {
@@ -42,6 +45,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { label: "Findings", icon: ShieldAlert, href: "/findings" },
       { label: "Scans", icon: ShieldCheck, href: "/scans" },
+      { label: "Attack surface", icon: Crosshair, href: "/attack-surface" },
       { label: "Compliance", icon: ScrollText, href: "/compliance" },
     ],
   },

@@ -17,6 +17,7 @@ import {
   streamScanRepository,
 } from "@/lib/scanner"
 import type { ScanProgressEvent } from "@/lib/scanner/types"
+import { copyPlanMarkdown, downloadPlanMarkdown } from "@/lib/planning/export-plan-md"
 import { downloadSecurityReport } from "@/lib/reports/export"
 import { reportKindLabel } from "@/lib/reports/catalog"
 import type {
@@ -67,6 +68,7 @@ export function useMockStore() {
       getIntegrationBySlug: mockApi.getIntegrationBySlug,
       getPullRequests: mockApi.getPullRequests,
       getPullRequestById: mockApi.getPullRequestById,
+      getReviewCommentsForPullRequest: mockApi.getReviewCommentsForPullRequest,
       getPullRequestsForRepository: mockApi.getPullRequestsForRepository,
       getScansForRepository: mockApi.getScansForRepository,
       getFindingsForRepository: mockApi.getFindingsForRepository,
@@ -78,6 +80,10 @@ export function useMockStore() {
       getBillingPlans: mockApi.getBillingPlans,
       getCurrentPlan: mockApi.getCurrentPlan,
       getPolicies: mockApi.getPolicies,
+      getAiPlans: mockApi.getAiPlans,
+      getAiPlanById: mockApi.getAiPlanById,
+      getPentestEngagements: mockApi.getPentestEngagements,
+      getPentestEngagementById: mockApi.getPentestEngagementById,
     }),
     [session, patches]
   )
@@ -196,6 +202,86 @@ export function useMockStore() {
     [navigate]
   )
 
+  const generateAiPlan = useCallback(
+    (input: {
+      repositoryId: string
+      initiativeType: string
+      title?: string
+      brief: string
+    }) => {
+      const repo = mockApi.getRepositoryById(input.repositoryId)
+      if (!repo) {
+        toast.error("Repository not found")
+        return
+      }
+      const plan = mockApi.buildPlanFromInitiative({
+        repositoryId: repo.id,
+        repositoryLabel: repo.fullName,
+        initiativeType: input.initiativeType,
+        title: input.title,
+        brief: input.brief,
+      })
+      updatePatches((current) => ({
+        ...current,
+        extraAiPlans: [plan, ...current.extraAiPlans],
+      }))
+      downloadPlanMarkdown(plan)
+      toast.success("Plan saved — agent brief (.md) downloaded")
+      navigate(`/planning/${plan.id}`)
+    },
+    [navigate]
+  )
+
+  const exportAiPlanMarkdown = useCallback((planId: string) => {
+    const plan = mockApi.getAiPlanById(planId)
+    if (!plan) {
+      toast.error("Plan not found")
+      return
+    }
+    downloadPlanMarkdown(plan)
+    toast.success("Downloaded implementation plan (.md)")
+  }, [])
+
+  const copyAiPlanMarkdown = useCallback(async (planId: string) => {
+    const plan = mockApi.getAiPlanById(planId)
+    if (!plan) {
+      toast.error("Plan not found")
+      return
+    }
+    try {
+      await copyPlanMarkdown(plan)
+      toast.success("Copied markdown to clipboard")
+    } catch {
+      toast.error("Could not copy — try downloading instead")
+    }
+  }, [])
+
+  const requestPentest = useCallback(
+    (input: {
+      target: string
+      mode: "black_box" | "grey_box"
+      focus: string
+    }) => {
+      const engagement = {
+        id: `eng_${Date.now()}`,
+        target: input.target,
+        mode: input.mode,
+        focus: input.focus,
+        status: "queued" as const,
+        critical: 0,
+        high: 0,
+        startedAt: new Date().toISOString(),
+      }
+      updatePatches((current) => ({
+        ...current,
+        extraPentestEngagements: [engagement, ...current.extraPentestEngagements],
+      }))
+      toast.success("Pentest scheduled — verify domain ownership to begin")
+      navigate(`/pentest/${engagement.id}`)
+    },
+    [navigate]
+  )
+
   const generateReport = useCallback(
     (kind: ReportKind, formats: ReportFormat[]) => {
       const report = mockApi.createGeneratedReport(
@@ -279,6 +365,10 @@ export function useMockStore() {
       connectRepository,
       runLiveScan,
       generateReport,
+      generateAiPlan,
+      exportAiPlanMarkdown,
+      copyAiPlanMarkdown,
+      requestPentest,
       exportReport,
       saveProfile,
       saveWorkspace,

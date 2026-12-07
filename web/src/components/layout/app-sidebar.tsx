@@ -32,7 +32,7 @@ export function AppSidebar() {
           aria-label="HelioAudit"
           className="flex items-center gap-2 overflow-hidden rounded-md outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-sidebar-ring"
         >
-          <HelioAuditLogo height={22} />
+          <HelioAuditLogo height={24} />
         </Link>
         <p className="truncate px-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground group-data-[collapsible=icon]:hidden">
           {session.workspace.name}

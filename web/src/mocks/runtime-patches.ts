@@ -1,3 +1,5 @@
+import type { AiPlan } from "@/mocks/ai-plans"
+import type { PentestEngagement } from "@/mocks/pentest"
 import type {
   FindingStatus,
   IntegrationProvider,
@@ -18,6 +20,8 @@ export type RuntimePatches = {
   extraRepos: Repository[]
   extraScans: ScanReport[]
   extraReports: SecurityReport[]
+  extraAiPlans: AiPlan[]
+  extraPentestEngagements: PentestEngagement[]
   profile: { name: string; email: string } | null
   workspace: { name: string; slug: string } | null
   searchQuery: string
@@ -31,6 +35,8 @@ export const emptyPatches = (): RuntimePatches => ({
   extraRepos: [],
   extraScans: [],
   extraReports: [],
+  extraAiPlans: [],
+  extraPentestEngagements: [],
   profile: null,
   workspace: null,
   searchQuery: "",
