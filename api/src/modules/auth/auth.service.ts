@@ -500,7 +500,7 @@ export class AuthService {
             });
 
             const org = await this.organizationService.findByIdOrFail(organizationId);
-            const appUrl = process.env.APP_URL ?? "http://localhost:3000";
+            const appUrl = process.env.APP_URL;
             const inviteUrl = `${appUrl}/invites/${rawToken}`;
             await this.emailsService.sendTransactional({
                 to: invite.email,
@@ -1030,7 +1030,7 @@ export class AuthService {
                 type: USER_CODE_TYPES.EMAIL_VERIFICATION,
                 expiresAt,
             });
-            const appUrl = process.env.APP_URL ?? "http://localhost:3000";
+            const appUrl = process.env.APP_URL ?? "";
             await this.emailsService.sendTransactional({
                 to: user.email,
                 subject: "Verify your HelioAudit email",
