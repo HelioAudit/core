@@ -1,5 +1,5 @@
 import { Column, Entity, JoinColumn, ManyToOne } from "typeorm";
-import { bigintColumnTransformer } from "../common/entities/bigint.transformer";
+import { bigintTimestampTransformer } from "../../../common/utils/timestamp.util";
 import { BaseEntity } from "../common/entities/base.entity";
 import { OrganizationEntity } from "./organization.entity";
 import { RoleEntity } from "./role.entity";
@@ -19,7 +19,7 @@ export class OrganizationInviteEntity extends BaseEntity {
     @Column({ type: "varchar", length: 255 })
     tokenHash!: string;
 
-    @Column({ type: "bigint", transformer: bigintColumnTransformer })
+    @Column({ type: "bigint", transformer: bigintTimestampTransformer })
     expiresAt!: number;
 
     @Column({ type: "uuid", nullable: true })
@@ -28,14 +28,14 @@ export class OrganizationInviteEntity extends BaseEntity {
     @Column({
         type: "bigint",
         nullable: true,
-        transformer: bigintColumnTransformer,
+        transformer: bigintTimestampTransformer,
     })
     acceptedAt!: number | null;
 
     @Column({
         type: "bigint",
         nullable: true,
-        transformer: bigintColumnTransformer,
+        transformer: bigintTimestampTransformer,
     })
     revokedAt!: number | null;
 

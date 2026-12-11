@@ -1,7 +1,7 @@
 import { MigrationInterface, QueryRunner } from "typeorm";
 import { SYSTEM_ROLES } from "../common/constants/auth.constants";
 import { ROLE_DESCRIPTIONS } from "../common/constants/messages";
-import { nowTimestamp } from "../common/utils/timestamp.util";
+import { nowTimestamp } from "../../../common/utils/timestamp.util";
 
 export class SeedSystemRoles1753870800000 implements MigrationInterface {
     name = "SeedSystemRoles1753870800000";

@@ -1,22 +1,22 @@
 import { Column, PrimaryGeneratedColumn } from "typeorm";
-import { bigintColumnTransformer } from "./bigint.transformer";
+import { bigintTimestampTransformer } from "../../../../common/utils/timestamp.util";
 
-export { bigintColumnTransformer } from "./bigint.transformer";
+export { bigintTimestampTransformer } from "../../../../common/utils/timestamp.util";
 
 export abstract class BaseEntity {
     @PrimaryGeneratedColumn("uuid")
     id!: string;
 
-    @Column({ type: "bigint", transformer: bigintColumnTransformer })
+    @Column({ type: "bigint", transformer: bigintTimestampTransformer })
     createdAt!: number;
 
-    @Column({ type: "bigint", transformer: bigintColumnTransformer })
+    @Column({ type: "bigint", transformer: bigintTimestampTransformer })
     updatedAt!: number;
 
     @Column({
         type: "bigint",
         nullable: true,
-        transformer: bigintColumnTransformer,
+        transformer: bigintTimestampTransformer,
     })
     deletedAt!: number | null;
 

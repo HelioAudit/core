@@ -1,5 +1,5 @@
 import { Column, Entity, JoinColumn, ManyToOne } from "typeorm";
-import { bigintColumnTransformer } from "../common/entities/bigint.transformer";
+import { bigintTimestampTransformer } from "../../../common/utils/timestamp.util";
 import { BaseEntity } from "../common/entities/base.entity";
 import { UserEntity } from "./user.entity";
 
@@ -14,13 +14,13 @@ export class UserCodeEntity extends BaseEntity {
     @Column({ type: "varchar", length: 50 })
     type!: string;
 
-    @Column({ type: "bigint", transformer: bigintColumnTransformer })
+    @Column({ type: "bigint", transformer: bigintTimestampTransformer })
     expiresAt!: number;
 
     @Column({
         type: "bigint",
         nullable: true,
-        transformer: bigintColumnTransformer,
+        transformer: bigintTimestampTransformer,
     })
     verifiedAt!: number | null;
 

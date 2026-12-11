@@ -1,5 +1,5 @@
 import { Column, Entity, JoinColumn, ManyToOne } from "typeorm";
-import { bigintColumnTransformer } from "../common/entities/bigint.transformer";
+import { bigintTimestampTransformer } from "../../../common/utils/timestamp.util";
 import { BaseEntity } from "../common/entities/base.entity";
 import { OrganizationEntity } from "./organization.entity";
 
@@ -26,7 +26,7 @@ export class UserEntity extends BaseEntity {
     @Column({
         type: "bigint",
         nullable: true,
-        transformer: bigintColumnTransformer,
+        transformer: bigintTimestampTransformer,
     })
     lastLoginAt!: number | null;
 
