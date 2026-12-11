@@ -54,6 +54,7 @@ Migrations load from `src/modules/**/migrations/` (`migrationsRun` is off at sta
 | Workspaces | `GET auth/organizations`, `POST auth/switch-organization` |
 | Org admin | `POST/GET/DELETE organizations/:id/invites`, `POST organizations/:id/transfer-ownership` |
 | Team | `GET/POST/PATCH/DELETE users` (JWT `organizationId`) |
+| Roles | `GET/POST/PATCH/DELETE roles` (JWT; system roles read-only) |
 | Invites | `GET invites/:token`, `POST invites/:token/register` (public), `POST invites/:token/accept` (JWT) |
 
 Roles: **Owner**, **Admin**, **Member**. Email via **Brevo** (`BREVO_API_KEY`; skipped + logged if unset).
