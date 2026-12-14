@@ -10,17 +10,14 @@ export function isEmailVerificationRequired(): boolean {
     return true;
 }
 
-/** Console origin for verify / reset / invite links (set APP_APPLY_BASE_URL or APP_URL). */
+/** Web app origin for verify / reset / invite links (APP_URL). */
 export function getFrontendBaseUrl(): string {
-    const base =
-        process.env.APP_APPLY_BASE_URL?.trim() ||
-        process.env.APP_URL?.trim() ||
-        "";
+    const base = process.env.APP_URL?.trim() ?? "";
     return base.replace(/\/$/, "");
 }
 
 const FRONTEND_BASE_URL_ENV_HINT =
-    "Set APP_APPLY_BASE_URL or APP_URL to the web console origin so emails include verification, reset, and invite links.";
+    "Set APP_URL to the web console origin so emails include verification, reset, and invite links.";
 
 /** @throws Error when the console URL is not configured */
 export function requireFrontendBaseUrl(): string {
