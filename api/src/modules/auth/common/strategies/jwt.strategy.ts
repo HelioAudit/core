@@ -2,6 +2,7 @@ import { Inject, Injectable, UnauthorizedException } from "@nestjs/common";
 import { PassportStrategy } from "@nestjs/passport";
 import { ExtractJwt, Strategy } from "passport-jwt";
 import type { AuthModuleOptions } from "../../auth-module.options";
+import { AUTH_MODULE_OPTIONS } from "../../auth-options.module";
 import { UserSessionsService } from "../../user-sessions/user-sessions.service";
 import { AUTH_MESSAGES } from "../constants/messages";
 import type {
@@ -14,7 +15,7 @@ import { isSameOrAfterNow } from "../utils/date.util";
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
     constructor(
-        @Inject("AUTH_MODULE_OPTIONS")
+        @Inject(AUTH_MODULE_OPTIONS)
         private readonly authOptions: AuthModuleOptions,
         private readonly userSessionsService: UserSessionsService
     ) {

@@ -1,11 +1,13 @@
 import { Body, Controller, Post, Req, Res, UseGuards } from "@nestjs/common";
 import type { Request, Response } from "express";
+import { Public } from "../auth/common/decorators/public.decorator";
 import { ScanRepoDto } from "./dto/scan-repo.dto";
 import { ScannerAuthGuard } from "./guards/scanner-auth.guard";
 import { ScanOrchestratorService } from "./services/scan-orchestrator";
 import type { ScanResponse } from "./types";
 import { log } from "./utils/logger";
 
+@Public()
 @Controller("api/repository")
 @UseGuards(ScannerAuthGuard)
 export class QuickScanController {

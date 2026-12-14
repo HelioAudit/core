@@ -13,6 +13,7 @@ import {
 import { JwtService } from "@nestjs/jwt";
 import * as bcrypt from "bcrypt";
 import type { AuthModuleOptions } from "./auth-module.options";
+import { AUTH_MODULE_OPTIONS } from "./auth-options.module";
 import {
     ACCESS_TOKEN_EXPIRES_IN,
     BCRYPT_SALT_ROUNDS,
@@ -72,7 +73,7 @@ export class AuthService {
         private readonly organizationInvitesService: OrganizationInvitesService,
         private readonly emailsService: EmailsService,
         private readonly jwtService: JwtService,
-        @Inject("AUTH_MODULE_OPTIONS")
+        @Inject(AUTH_MODULE_OPTIONS)
         private readonly authOptions: AuthModuleOptions
     ) { }
 

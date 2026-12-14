@@ -7,6 +7,10 @@ import { APP_GUARD } from "@nestjs/core";
 import { JwtModule } from "@nestjs/jwt";
 import { PassportModule } from "@nestjs/passport";
 import type { AuthModuleOptions } from "./auth-module.options";
+import {
+    AUTH_MODULE_OPTIONS,
+    AuthOptionsModule,
+} from "./auth-options.module";
 import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import { JwtAuthGuard } from "./common/guards/jwt-auth.guard";
@@ -29,12 +33,16 @@ export class AuthModule {
         useFactory: FactoryProvider<AuthModuleOptions>["useFactory"];
         inject?: FactoryProvider["inject"];
     }): DynamicModule {
+        const authOptionsModule = AuthOptionsModule.forRootAsync(options);
+
         return {
             module: AuthModule,
             imports: [
+                authOptionsModule,
                 PassportModule.register({ defaultStrategy: "jwt" }),
                 JwtModule.registerAsync({
-                    inject: ["AUTH_MODULE_OPTIONS"],
+                    imports: [authOptionsModule],
+                    inject: [AUTH_MODULE_OPTIONS],
                     useFactory: (authOptions: AuthModuleOptions) => ({
                         secret: authOptions.jwtSecret,
                         signOptions: {
@@ -58,11 +66,6 @@ export class AuthModule {
                 InvitesController,
             ],
             providers: [
-                {
-                    provide: "AUTH_MODULE_OPTIONS",
-                    useFactory: options.useFactory,
-                    inject: options.inject ?? [],
-                },
                 AuthService,
                 JwtStrategy,
                 {
