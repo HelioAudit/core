@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { IsNull, Repository } from "typeorm";
+import { nowTimestamp } from "../../../common/utils/timestamp.util";
 import { nowMs } from "../common/utils/date.util";
 import { UserCodeEntity } from "../entities/user-code.entity";
 
@@ -68,5 +69,25 @@ export class UserCodesService {
     async save(code: UserCodeEntity): Promise<UserCodeEntity> {
         code.updatedAt = nowMs();
         return this.codesRepository.save(code);
+    }
+
+    /**
+     * Soft-delete active unverified codes for a user and type (before issuing a new code).
+     */
+    async softDeleteActiveForUser(userId: string, type: string): Promise<void> {
+        const rows = await this.codesRepository.find({
+            where: {
+                userId,
+                type,
+                deletedAt: IsNull(),
+                verifiedAt: IsNull(),
+            },
+        });
+        const now = nowTimestamp();
+        for (const row of rows) {
+            row.deletedAt = now;
+            row.updatedAt = now;
+            await this.codesRepository.save(row);
+        }
     }
 }

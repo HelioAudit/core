@@ -41,6 +41,12 @@ import {
 import { EmailsService } from "./emails/emails.service";
 import { organizationInviteEmailHtml } from "./emails/templates/invite.template";
 import { passwordResetEmailHtml } from "./emails/templates/password-reset.template";
+import { isEmailVerificationRequired } from "./common/utils/auth-config.util";
+import {
+    buildInviteUrl,
+    buildResetPasswordUrl,
+    buildVerifyEmailUrl,
+} from "./emails/utils/build-frontend-auth-url";
 import { verificationEmailHtml } from "./emails/templates/verification.template";
 import { OrganizationInvitesService } from "./organization/invites/organization-invites.service";
 import { OrganizationService } from "./organization/organization.service";
@@ -102,13 +108,14 @@ export class AuthService {
             const org = await this.organizationService.create(dto.organizationName);
             const passwordHash = await bcrypt.hash(dto.password, BCRYPT_SALT_ROUNDS);
 
+            const verificationRequired = isEmailVerificationRequired();
             const user = await this.usersService.create({
                 name: dto.name,
                 email: dto.email,
                 password: passwordHash,
                 organizationId: org.id,
                 lastActiveOrganizationId: org.id,
-                emailVerified: false,
+                emailVerified: !verificationRequired,
             });
 
             await this.userRolesService.assign({
@@ -120,11 +127,17 @@ export class AuthService {
             org.ownerId = user.id;
             await this.organizationService.save(org);
 
-            await this.sendVerificationCode(user);
+            if (verificationRequired) {
+                await this.issueAndSendVerificationEmail(user);
+            }
+
             return {
-                message: "Account created. Check your email for a verification code.",
+                message: verificationRequired
+                    ? "Account created. Check your email for a verification link."
+                    : "Account created. You can sign in now.",
                 userId: user.id,
                 organizationId: org.id,
+                requiresEmailVerification: verificationRequired,
             };
         } catch (error) {
             this.logger.error(LOG_MESSAGES.AUTH.SIGNUP_FAILED, error);
@@ -151,7 +164,10 @@ export class AuthService {
             if (!valid) {
                 throw new UnauthorizedException(AUTH_MESSAGES.INVALID_CREDENTIALS);
             }
-            if (!user.emailVerified) {
+            if (
+                isEmailVerificationRequired() &&
+                !user.emailVerified
+            ) {
                 throw new UnauthorizedException(AUTH_MESSAGES.EMAIL_NOT_VERIFIED);
             }
 
@@ -305,16 +321,22 @@ export class AuthService {
             if (user) {
                 const code = this.generateSixDigitCode();
                 const expiresAt = addMinutes(undefined, CODE_EXPIRES_MINUTES);
+                await this.userCodesService.softDeleteActiveForUser(
+                    user.id,
+                    USER_CODE_TYPES.PASSWORD_RESET,
+                );
+                const codeHash = sha256Hex(code);
                 await this.userCodesService.create({
                     userId: user.id,
-                    code,
+                    code: codeHash,
                     type: USER_CODE_TYPES.PASSWORD_RESET,
                     expiresAt,
                 });
+                const resetUrl = buildResetPasswordUrl(user.email, code);
                 await this.emailsService.sendTransactional({
                     to: user.email,
                     subject: "Reset your HelioAudit password",
-                    htmlContent: passwordResetEmailHtml(code),
+                    htmlContent: passwordResetEmailHtml(resetUrl),
                     userId: user.id,
                 });
             }
@@ -335,11 +357,11 @@ export class AuthService {
         try {
             const user = await this.usersService.findByEmail(dto.email);
             if (user && !user.emailVerified) {
-                await this.sendVerificationCode(user);
+                await this.issueAndSendVerificationEmail(user);
             }
             return {
                 message:
-                    "If the account exists and is unverified, a new code has been sent.",
+                    "If the account exists and is unverified, a new verification link has been sent.",
             };
         } catch (error) {
             this.logger.error(LOG_MESSAGES.AUTH.RESEND_VERIFICATION_FAILED, error);
@@ -354,15 +376,24 @@ export class AuthService {
      * @throws BadRequestException if the code is invalid or expired.
      * @throws InternalServerErrorException if the code verification fails.
      */
-    async verifyCode(dto: { email: string; code: string }) {
+    async verifyCode(dto: {
+        email: string;
+        code: string;
+        type?: typeof USER_CODE_TYPES.EMAIL_VERIFICATION;
+    }) {
         try {
+            const codeType =
+                dto.type ?? USER_CODE_TYPES.EMAIL_VERIFICATION;
+            if (codeType !== USER_CODE_TYPES.EMAIL_VERIFICATION) {
+                throw new BadRequestException(AUTH_MESSAGES.INVALID_OR_EXPIRED_CODE);
+            }
             const user = await this.usersService.findByEmail(dto.email);
             if (!user) {
                 throw new BadRequestException(AUTH_MESSAGES.INVALID_OR_EXPIRED_CODE);
             }
             const row = await this.userCodesService.findLatestActive(
                 user.id,
-                USER_CODE_TYPES.EMAIL_VERIFICATION
+                codeType
             );
             if (!row || !(await this.consumeCode(row, dto.code))) {
                 throw new BadRequestException(AUTH_MESSAGES.INVALID_OR_EXPIRED_CODE);
@@ -501,8 +532,7 @@ export class AuthService {
             });
 
             const org = await this.organizationService.findByIdOrFail(organizationId);
-            const appUrl = process.env.APP_URL;
-            const inviteUrl = `${appUrl}/invites/${rawToken}`;
+            const inviteUrl = buildInviteUrl(rawToken);
             await this.emailsService.sendTransactional({
                 to: invite.email,
                 subject: `Invitation to ${org.name} on HelioAudit`,
@@ -1021,26 +1051,30 @@ export class AuthService {
      * @returns The void.
      * @throws InternalServerErrorException if the verification code sending fails.
      */
-    private async sendVerificationCode(user: UserEntity) {
+    private async issueAndSendVerificationEmail(user: UserEntity): Promise<void> {
         try {
             const code = this.generateSixDigitCode();
             const expiresAt = addMinutes(undefined, CODE_EXPIRES_MINUTES);
+            await this.userCodesService.softDeleteActiveForUser(
+                user.id,
+                USER_CODE_TYPES.EMAIL_VERIFICATION,
+            );
             await this.userCodesService.create({
                 userId: user.id,
-                code,
+                code: sha256Hex(code),
                 type: USER_CODE_TYPES.EMAIL_VERIFICATION,
                 expiresAt,
             });
-            const appUrl = process.env.APP_URL ?? "";
+            const verifyUrl = buildVerifyEmailUrl(user.email, code);
             await this.emailsService.sendTransactional({
                 to: user.email,
                 subject: "Verify your HelioAudit email",
-                htmlContent: verificationEmailHtml(code, appUrl),
+                htmlContent: verificationEmailHtml(verifyUrl),
                 userId: user.id,
             });
         } catch (error) {
             this.logger.error(LOG_MESSAGES.AUTH.SEND_VERIFICATION_CODE_FAILED, error);
-            this.rethrow(error, "Failed to send verification code.");
+            this.rethrow(error, "Failed to send verification email.");
         }
     }
 
@@ -1070,7 +1104,11 @@ export class AuthService {
             if (row.attempts >= MAX_CODE_ATTEMPTS) {
                 return false;
             }
-            if (row.code !== code) {
+            const codeHash = sha256Hex(code);
+            const matches =
+                row.code === codeHash ||
+                row.code === code;
+            if (!matches) {
                 row.attempts += 1;
                 await this.userCodesService.save(row);
                 return false;
