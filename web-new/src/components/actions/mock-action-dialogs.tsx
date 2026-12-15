@@ -86,7 +86,7 @@ export function ScanDialog({ children, repoId }: TriggerProps & { repoId?: strin
   async function handleScan() {
     if (!isScannerConfigured()) {
       toast.error(
-        "Add VITE_SCANNER_API_TOKEN to core/web/.env (same as the landing quick test)."
+        "Add VITE_SCANNER_API_TOKEN to core/web-new/.env (same as the landing quick test)."
       )
       return
     }

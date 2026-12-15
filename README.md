@@ -49,7 +49,7 @@ core/
 
 ## Web UI (frontend, mock data)
 
-Vite + React app: [`web/`](./web/) — `cd web && pnpm dev` → http://127.0.0.1:4321
+Vite + React app: [`web-new/`](./web-new/) — `cd web-new && pnpm dev` → http://127.0.0.1:4321
 
 Product SPA plan: [`docs/web-ui/`](./docs/web-ui/)
 

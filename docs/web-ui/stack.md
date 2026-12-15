@@ -37,7 +37,7 @@
 Scaffold path (when implementing):
 
 ```bash
-pnpm create vite@latest web --template react-ts
+pnpm create vite@latest web-new --template react-ts
 # then
 pnpm dlx shadcn@latest init -t vite
 ```
@@ -102,10 +102,10 @@ Install as needed (do not reimplement):
 | Responsive sheet nav | shadcn `Sheet` |
 | Empty / error illustrations | Prefer **lucide** empty states or a small set from **undraw**/SVG packs — avoid custom illustration system |
 
-## Proposed folder layout (future `core/web`)
+## Proposed folder layout (future `core/web-new`)
 
 ```text
-core/web/
+core/web-new/
   src/
     app/                 # routes, layouts
     components/

@@ -19,7 +19,7 @@ export function getScannerApiToken(): string {
   const token = import.meta.env.VITE_SCANNER_API_TOKEN?.trim()
   if (!token) {
     throw new Error(
-      "Set VITE_SCANNER_API_TOKEN in core/web/.env (same token as the landing page quick test)."
+      "Set VITE_SCANNER_API_TOKEN in core/web-new/.env (same token as the landing page quick test)."
     )
   }
   return token

@@ -26,7 +26,7 @@ Top bar: workspace switcher, global search (`cmdk`), notifications (UI only), us
 
 ## Route map
 
-Paths are proposals for `core/web` (prefix none; Vite SPA at `/`).
+Paths are proposals for `core/web-new` (prefix none; Vite SPA at `/`).
 
 ### Auth & onboarding
 

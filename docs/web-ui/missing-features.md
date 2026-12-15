@@ -1,7 +1,7 @@
 # Web UI — Missing & Next Features
 
 **Compared to:** [information-architecture.md](./information-architecture.md), [components-and-models.md](./components-and-models.md)  
-**As of:** Implementation in `core/web/` (mock + localStorage + Quick Test scan)
+**As of:** Implementation in `core/web-new/` (mock + localStorage + Quick Test scan)
 
 This doc tracks **gaps** between the plan and the current SPA, and a **suggested order** for what to build next.
 
@@ -95,4 +95,4 @@ This doc tracks **gaps** between the plan and the current SPA, and a **suggested
 
 ## Doc maintenance
 
-When a row is implemented, move it to **Completed** and link the PR or path in `core/web/`.
+When a row is implemented, move it to **Completed** and link the PR or path in `core/web-new/`.
