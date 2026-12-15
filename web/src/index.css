@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: #fafafa;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --primary: #00c47f;
+  --primary-foreground: #08090b;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #00c47f;
+}
+
+.dark {
+  --background: #060708;
+  --foreground: #f4f4f5;
+  --card: #12141a;
+  --card-foreground: #f4f4f5;
+  --primary: #00f5a0;
+  --primary-foreground: #060708;
+  --secondary: #1a1b1e;
+  --secondary-foreground: #e4e4e7;
+  --muted: #181a20;
+  --muted-foreground: #9ca3af;
+  --accent: #1a1b1e;
+  --accent-foreground: #e4e4e7;
+  --destructive: #e85d5d;
+  --border: #2a2d36;
+  --input: #1e2128;
+  --ring: #00f5a0;
+}
+
+@theme inline {
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+.helio-auth-page {
+  background-color: var(--background);
+}
+
+.helio-auth-grid-subtle {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--border) 25%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--border) 25%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 80%);
+  opacity: 0.4;
+}
+
+.helio-auth-glow {
+  background:
+    radial-gradient(
+      640px 420px at 22% 38%,
+      color-mix(in srgb, var(--primary) 7%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      480px 320px at 78% 62%,
+      color-mix(in srgb, var(--primary) 4%, transparent),
+      transparent 70%
+    );
+}
+
+.helio-surface {
+  background-image:
+    radial-gradient(
+      900px 420px at 12% -8%,
+      color-mix(in srgb, var(--primary) 10%, transparent),
+      transparent 62%
+    );
+}
+
+.helio-auth-panel-left {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      1200px 600px at 0% 20%,
+      color-mix(in srgb, var(--primary) 6%, transparent),
+      transparent 58%
+    );
+}
+
+.helio-btn-primary {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.helio-btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 92%, white);
+}
+
+@keyframes helio-auth-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.helio-auth-enter {
+  animation: helio-auth-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
