@@ -1,6 +1,25 @@
-export function verificationEmailHtml(verifyUrl: string): string {
-    return `<p>Welcome to HelioAudit.</p>
-<p>Click the button below to verify your email. This link expires in 15 minutes.</p>
-<p><a href="${verifyUrl}" style="display:inline-block;padding:12px 20px;background:#00f5a0;color:#060708;text-decoration:none;font-weight:600;border-radius:8px;">Verify email</a></p>
-<p style="color:#71717a;font-size:13px;">If the button does not work, copy this link into your browser:<br/><a href="${verifyUrl}">${verifyUrl}</a></p>`;
+import { CODE_EXPIRES_MINUTES } from "../../common/constants/auth.constants";
+import {
+    renderTransactionalEmail,
+    type RenderedEmail,
+} from "./transactional-email.layout";
+
+export function verificationEmail(params: {
+    recipientName: string;
+    actionUrl: string;
+}): RenderedEmail {
+    return renderTransactionalEmail({
+        preheader: "Verify your email to finish setting up HelioAudit.",
+        title: "Verify your email",
+        recipientName: params.recipientName,
+        paragraphs: [
+            "Thanks for signing up for HelioAudit. Confirm your email address to activate your account and sign in.",
+            "This secure link only works once and expires shortly.",
+        ],
+        ctaLabel: "Verify email",
+        ctaUrl: params.actionUrl,
+        fallbackUrl: params.actionUrl,
+        ctaHint: "This secure link opens HelioAudit and confirms your address.",
+        expiryNote: `This link expires in ${CODE_EXPIRES_MINUTES} minutes. If you did not create an account, you can safely ignore this email.`,
+    });
 }

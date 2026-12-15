@@ -57,6 +57,7 @@ export class EmailsService {
         to: string;
         subject: string;
         htmlContent: string;
+        textContent?: string;
         userId?: string | null;
         organizationId?: string | null;
     }): Promise<EmailLogEntity> {
@@ -88,6 +89,9 @@ export class EmailsService {
                     to: [{ email: params.to }],
                     subject: params.subject,
                     htmlContent: params.htmlContent,
+                    ...(params.textContent
+                        ? { textContent: params.textContent }
+                        : {}),
                 }),
             });
 

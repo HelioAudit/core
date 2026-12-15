@@ -39,15 +39,15 @@ import {
     isBeforeNow,
 } from "./common/utils/date.util";
 import { EmailsService } from "./emails/emails.service";
-import { organizationInviteEmailHtml } from "./emails/templates/invite.template";
-import { passwordResetEmailHtml } from "./emails/templates/password-reset.template";
+import { organizationInviteEmail } from "./emails/templates/invite.template";
+import { passwordResetEmail } from "./emails/templates/password-reset.template";
 import { isEmailVerificationRequired } from "./common/utils/auth-config.util";
 import {
     buildInviteUrl,
     buildResetPasswordUrl,
     buildVerifyEmailUrl,
 } from "./emails/utils/build-frontend-auth-url";
-import { verificationEmailHtml } from "./emails/templates/verification.template";
+import { verificationEmail } from "./emails/templates/verification.template";
 import { OrganizationInvitesService } from "./organization/invites/organization-invites.service";
 import { OrganizationService } from "./organization/organization.service";
 import { RolesService } from "./roles/roles.service";
@@ -333,10 +333,15 @@ export class AuthService {
                     expiresAt,
                 });
                 const resetUrl = buildResetPasswordUrl(user.email, code);
+                const resetMail = passwordResetEmail({
+                    recipientName: user.name,
+                    actionUrl: resetUrl,
+                });
                 await this.emailsService.sendTransactional({
                     to: user.email,
                     subject: "Reset your HelioAudit password",
-                    htmlContent: passwordResetEmailHtml(resetUrl),
+                    htmlContent: resetMail.html,
+                    textContent: resetMail.text,
                     userId: user.id,
                 });
             }
@@ -532,11 +537,19 @@ export class AuthService {
             });
 
             const org = await this.organizationService.findByIdOrFail(organizationId);
+            const inviter = await this.usersService.findByIdOrFail(auth.userId);
             const inviteUrl = buildInviteUrl(rawToken);
+            const inviteMail = organizationInviteEmail({
+                organizationName: org.name,
+                inviteUrl,
+                roleName: dto.role,
+                inviterName: inviter.name,
+            });
             await this.emailsService.sendTransactional({
                 to: invite.email,
                 subject: `Invitation to ${org.name} on HelioAudit`,
-                htmlContent: organizationInviteEmailHtml(org.name, inviteUrl),
+                htmlContent: inviteMail.html,
+                textContent: inviteMail.text,
                 organizationId,
                 userId: auth.userId,
             });
@@ -1066,10 +1079,15 @@ export class AuthService {
                 expiresAt,
             });
             const verifyUrl = buildVerifyEmailUrl(user.email, code);
+            const verifyMail = verificationEmail({
+                recipientName: user.name,
+                actionUrl: verifyUrl,
+            });
             await this.emailsService.sendTransactional({
                 to: user.email,
                 subject: "Verify your HelioAudit email",
-                htmlContent: verificationEmailHtml(verifyUrl),
+                htmlContent: verifyMail.html,
+                textContent: verifyMail.text,
                 userId: user.id,
             });
         } catch (error) {

@@ -1,4 +1,8 @@
-import { IsEmail, IsString, MinLength } from "class-validator";
+import { IsEmail, IsString, Matches, MinLength } from "class-validator";
+import {
+    STRONG_PASSWORD_MESSAGE,
+    STRONG_PASSWORD_PATTERN,
+} from "../constants/password-policy.constants";
 
 export class SignupDto {
     @IsString()
@@ -9,7 +13,9 @@ export class SignupDto {
     email!: string;
 
     @IsString()
-    @MinLength(8)
+    @Matches(STRONG_PASSWORD_PATTERN, {
+        message: STRONG_PASSWORD_MESSAGE,
+    })
     password!: string;
 
     @IsString()
