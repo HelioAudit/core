@@ -3,17 +3,11 @@ export const AUTH_EMAIL_BRAND = {
     name: "HelioAudit",
     tagline: "Security audits, built for engineering teams",
     marketingSiteFallback: "https://helioaudit.com",
-    /**
-     * Paste the full public R2 (or CDN) URL for each PNG — not a folder, one URL per file.
-     * In Cloudflare R2: open the object → copy "Public bucket URL" / pub-*.r2.dev link to that file.
-     * Test in the browser: the URL should show only the image.
-     */
-    LOGO_FOR_LIGHT_BG_URL:
-        "https://pub-ea3dcdc24321415c8d583fb21c1b75b0.r2.dev/brand/logo-word-light.png",
-    LOGO_FOR_DARK_BG_URL:
-        "https://pub-ea3dcdc24321415c8d583fb21c1b75b0.r2.dev/brand/logo-word-dark.png",
+    /** Same path as `web/public` → served at `APP_URL` + this path after deploy. */
+    LOGO_PUBLIC_PATH: "/brand/helioaudit-logo.png",
+    /** Display size in the email header (intrinsic asset is larger on web). */
     LOGO_WIDTH: 140,
-    LOGO_HEIGHT: 43,
+    LOGO_HEIGHT: 40,
     colors: {
         accent: "#00c47f",
         accentBright: "#00f5a0",

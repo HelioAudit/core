@@ -168,10 +168,7 @@ export function renderTransactionalEmail(
       .email-header { background-color: ${AUTH_EMAIL_BRAND.colors.headerDark} !important; border-bottom-color: #1e293b !important; }
       .email-tagline { color: #94a3b8 !important; }
       .email-h1 { color: #f8fafc !important; }
-      .logo-light { display: none !important; }
-      .logo-dark { display: block !important; }
     }
-    .logo-dark { display: none; }
   </style>
   <!--<![endif]-->
 </head>

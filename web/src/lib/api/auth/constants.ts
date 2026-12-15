@@ -1,0 +1,3 @@
+export const USER_CODE_TYPES = {
+  EMAIL_VERIFICATION: "EMAIL_VERIFICATION",
+} as const;

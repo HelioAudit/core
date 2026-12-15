@@ -1,4 +1,4 @@
-import type { SigninResponse } from "@/lib/api/auth/types";
+import type { SigninResponse } from "@/lib/api/auth";
 
 const ACCESS_TOKEN_KEY = "helioaudit.accessToken";
 const REFRESH_TOKEN_KEY = "helioaudit.refreshToken";
