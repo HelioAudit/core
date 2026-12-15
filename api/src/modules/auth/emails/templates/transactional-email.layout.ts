@@ -19,7 +19,7 @@ export type TransactionalEmailContent = {
     ctaLabel: string;
     ctaUrl: string;
     ctaHint?: string;
-    /** Shown as “Or paste this link…” fallback. */
+    /** Plain-text part only (full URL). HTML uses ctaLabel as link text, not the raw URL. */
     fallbackUrl: string;
     expiryNote?: string;
     details?: EmailDetailRow[];
@@ -107,8 +107,10 @@ function renderBodyHtml(content: TransactionalEmailContent): string {
           </tr>
         </table>
         ${ctaHint}
-        <p style="margin:20px 0 0 0;font-size:12px;line-height:1.6;color:${AUTH_EMAIL_BRAND.colors.muted};font-family:${AUTH_EMAIL_BRAND.fontStack};">Or paste this link into your browser:</p>
-        <p style="margin:6px 0 0 0;font-size:12px;line-height:1.6;word-break:break-all;font-family:${AUTH_EMAIL_BRAND.fontStack};"><a href="${safeUrl}" style="color:${AUTH_EMAIL_BRAND.colors.accent};text-decoration:underline;">${safeUrl}</a></p>
+        <p style="margin:20px 0 0 0;font-size:12px;line-height:1.55;text-align:center;color:${AUTH_EMAIL_BRAND.colors.muted};font-family:${AUTH_EMAIL_BRAND.fontStack};">
+          If the button doesn&apos;t work,
+          <a href="${safeUrl}" target="_blank" style="color:${AUTH_EMAIL_BRAND.colors.accent};font-weight:600;text-decoration:underline;">${escapeHtml(content.ctaLabel)}</a>.
+        </p>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:28px;padding-top:20px;border-top:1px solid ${AUTH_EMAIL_BRAND.colors.border};">
           <tr>
             <td>${expiry}</td>

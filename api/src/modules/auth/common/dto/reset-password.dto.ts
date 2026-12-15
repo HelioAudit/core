@@ -1,4 +1,8 @@
-import { IsEmail, IsString, Length, MinLength } from "class-validator";
+import { IsEmail, IsString, Length, Matches } from "class-validator";
+import {
+    STRONG_PASSWORD_MESSAGE,
+    STRONG_PASSWORD_PATTERN,
+} from "../constants/password-policy.constants";
 
 export class ResetPasswordDto {
     @IsEmail()
@@ -9,6 +13,8 @@ export class ResetPasswordDto {
     code!: string;
 
     @IsString()
-    @MinLength(8)
+    @Matches(STRONG_PASSWORD_PATTERN, {
+        message: STRONG_PASSWORD_MESSAGE,
+    })
     newPassword!: string;
 }
