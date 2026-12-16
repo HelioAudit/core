@@ -10,23 +10,26 @@ const LOGO_HEIGHT = 61;
 type HelioAuditLogoProps = {
   className?: string;
   href?: string;
+  height?: number;
 };
 
 export function HelioAuditLogo({
   className,
   href = "/login",
+  height,
 }: HelioAuditLogoProps) {
   const img = (
     <img
       src={HELIO_AUDIT_LOGO_PATH}
       alt="HelioAudit"
-      width={LOGO_WIDTH}
-      height={LOGO_HEIGHT}
+      width={height ? Math.round((LOGO_WIDTH / LOGO_HEIGHT) * height) : LOGO_WIDTH}
+      height={height ?? LOGO_HEIGHT}
       className={cn(
         "block w-auto bg-transparent object-contain object-left",
-        "h-10 sm:h-11 xl:h-12",
+        height ? undefined : "h-10 sm:h-11 xl:h-12",
         className,
       )}
+      style={height ? { height } : undefined}
       decoding="async"
     />
   );
