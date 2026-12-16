@@ -75,7 +75,7 @@ export function LoginPage() {
         "from" in location.state &&
         typeof (location.state as { from?: string }).from === "string"
           ? (location.state as { from: string }).from
-          : "/home";
+          : "/dashboard";
       navigate(from, { replace: true });
     } catch (cause) {
       if (isRequestCancelled(cause)) {
